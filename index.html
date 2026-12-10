@@ -316,12 +316,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape')select(null);if(sel&&!/INPUT|
 const ro=new ResizeObserver(()=>{touched?apply():fit()});ro.observe(svg);
 
 function fromHash(){const m=/^#station-(\d{1,2})$/.exec(location.hash);const n=m&&+m[1];if(!n||n<1||n>NS)return false;
- here=n;vis.add(n);save();updVis();hidden.clear();filt();const nx=n%NS+1;wp=true;select(nx,false);touched=false;fit();
- {const a=S[n-1].p,b=S[nx-1].p,W=svg.clientWidth,H=svg.clientHeight,span=Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]),120);
-  const avail=mob()?Math.min(W,H*.3)-60:Math.min(W-LW()-400,H-200);v.k=Math.min(fitK*(mob()?2.6:1.8),Math.max(fitK,avail/span));
-  const cx=mob()?W/2:LW()+(W-LW()-380)/2,cy=mob()?H*.24:H/2;v.x=cx-(a[0]+b[0])/2*v.k;v.y=cy-(a[1]+b[1])/2*v.k;touched=true;apply()}
- const s=S[n-1],t=S[nx-1];$('tt').textContent=n===1?'Willkommen bei der HTL Wolfsberg!':`Station ${n} · ${s.name} – abgehakt!`+(s.q?' Hier wartet eine Rätselfrage.':'');
- $('ts').textContent=n===NS?'Zum Schluss: zurück zum Empfang – dort wartet dein Goodie.':`Folge der pinken Linie zu Station ${nx}: ${t.name}${t.room.startsWith('E')?' ('+t.room+')':''}.`;
+ here=n;hidden.clear();filt();const nx=n%NS+1;wp=false;select(n,false);touched=false;fit(); // QR: aktuelle Station zeigen, nicht abhaken
+ {const a=S[n-1].p,W=svg.clientWidth,H=svg.clientHeight;v.k=fitK*(mob()?2.2:1.6);
+  const cx=mob()?W/2:LW()+(W-LW()-380)/2,cy=mob()?H*.24:H/2;v.x=cx-a[0]*v.k;v.y=cy-a[1]*v.k;touched=true;apply()}
+ const s=S[n-1],t=S[nx-1];$('tt').textContent=n===1?'Willkommen bei der HTL Wolfsberg!':`Du bist bei Station ${n} · ${s.name}`;
+ $('ts').textContent=n===NS?'Letzte Station – danach zurück zum Empfang, dort wartet dein Goodie.':`Weiter geht’s mit „Nächste ▸“ zu Station ${nx}: ${t.name}${t.room.startsWith('E')?' ('+t.room+')':''}.`;
  toast.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove('show'),7000);return true}
 const toast=$('toast');toast.onclick=()=>toast.classList.remove('show');
 addEventListener('hashchange',fromHash);
