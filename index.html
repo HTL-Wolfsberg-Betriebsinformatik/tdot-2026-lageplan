@@ -173,8 +173,16 @@ button{font:inherit;color:inherit;cursor:pointer}
   .hud .h{display:none}
   .hud{left:auto;right:12px;transform:none;bottom:12px;padding:6px}
 }
+/* Handy quer: wenig Höhe → Index eingeklappt, per Burger-Button öffnen/schließen */
+@media (min-width:761px) and (max-height:520px){
+  .top{top:10px}.top h1{font-size:26px}.top p{font-size:12px}
+  #idxT{display:flex;position:fixed;left:20px;top:62px;z-index:5;min-height:40px;align-items:center;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--pan);font:700 15px "Barlow Condensed"}
+  .idx{top:110px;max-height:calc(100% - 122px);display:none;z-index:4}
+  .hud .h{display:none}
+  .idx.open{display:block}
+}
 </style>
-<button id="idxT" aria-controls="idx">Index ☰</button>
+<button id="idxT" aria-controls="idx" aria-expanded="false">Index ☰</button>
 <div class="hud"><span class="h"><kbd>Ziehen</kbd>verschieben</span><span class="h"><kbd>Scrollen</kbd>zoomen</span><span class="h"><kbd>Klick</kbd>Info</span>
   <button class="zb" id="zi" aria-label="Hineinzoomen">+</button><button class="zb" id="zo" aria-label="Herauszoomen">−</button><button class="zb" id="zf" aria-label="Karte zentrieren">⌖</button></div>
 <div class="tip" id="tip"></div>
@@ -235,16 +243,18 @@ pins.appendChild(me);let here=1;const mePos=()=>here===1?[62,627]:[S[here-1].p[0
 
 const v={x:0,y:0,k:1};let fitK=1,touched=false;
 const mob=()=>innerWidth<=760;
+const land=()=>!mob()&&innerHeight<=520; // Handy quer: Index eingeklappt
+const LW=()=>land()?0:300;
 function apply(){world.setAttribute('transform',`translate(${v.x} ${v.y}) scale(${v.k})`);
  const ms=mob()?Math.min(1,.62+v.k/fitK*.12):1;for(const m of M)m.g.setAttribute('transform',`translate(${v.x+m.s.p[0]*v.k} ${v.y+m.s.p[1]*v.k}) scale(${ms})`);
  const ME=mePos();me.setAttribute('transform',`translate(${v.x+ME[0]*v.k} ${v.y+ME[1]*v.k})`);
  svg.classList.toggle('zin',v.k>fitK*1.45)}
-function fit(){const W=svg.clientWidth,H=svg.clientHeight;const lw=mob()?0:320,rw=(!mob()&&sel)?380:0,top=mob()?70:100,bot=mob()?(sel?H*.55:60):70;
+function fit(){const W=svg.clientWidth,H=svg.clientHeight;const lw=mob()||land()?0:320,rw=(!mob()&&sel)?380:0,top=mob()?70:100,bot=mob()?(sel?H*.55:60):70;
  const aw=W-lw-rw-30,ah=H-top-bot;fitK=Math.max(.2,Math.min(aw/1560,ah/760));v.k=fitK;v.x=lw+(aw-1560*v.k)/2-40*v.k+15;v.y=top+(ah-760*v.k)/2-130*v.k;apply()}
 function zoomAt(sx,sy,f){const nk=Math.min(fitK*5,Math.max(fitK*.7,v.k*f));v.x=sx-(sx-v.x)*nk/v.k;v.y=sy-(sy-v.y)*nk/v.k;v.k=nk;apply()}
 let anim=0;
-function focus(s){const W=svg.clientWidth,H=svg.clientHeight;const cx=mob()?W/2:300+(W-300-380)/2,cy=mob()?H*.26:H/2;
- const sx=v.x+s.p[0]*v.k,sy=v.y+s.p[1]*v.k;const free=mob()?(sy>70&&sy<H*.42&&sx>20&&sx<W-20):(sx>300&&sx<W-400&&sy>100&&sy<H-70);if(free)return;
+function focus(s){const W=svg.clientWidth,H=svg.clientHeight;const cx=mob()?W/2:LW()+(W-LW()-380)/2,cy=mob()?H*.26:H/2;
+ const sx=v.x+s.p[0]*v.k,sy=v.y+s.p[1]*v.k;const free=mob()?(sy>70&&sy<H*.42&&sx>20&&sx<W-20):(sx>LW()&&sx<W-400&&sy>100&&sy<H-70);if(free)return;
  const x0=v.x,y0=v.y,x1=cx-s.p[0]*v.k,y1=cy-s.p[1]*v.k,t0=performance.now();cancelAnimationFrame(anim);
  const st=t=>{const u=Math.min(1,(t-t0)/350),e=1-(1-u)**3;v.x=x0+(x1-x0)*e;v.y=y0+(y1-y0)*e;apply();if(u<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
 
@@ -278,7 +288,8 @@ const step=d=>{let n=sel?sel.n:0;for(let i=0;i<NS;i++){n=((n-1+d+NS)%NS)+1;if(!h
 $('prvB').onclick=()=>step(-1);$('nxtB').onclick=()=>step(1);
 $('tourB').onclick=()=>{tourOn=!tourOn;let pts=[];if(tourOn){for(let i=1;i<=NS;i++)pts=pts.concat(path('s'+i,'s'+(i%NS+1)))}$('tour').setAttribute('d',tourOn?pd(pts):'');$('tourB').classList.toggle('on',tourOn);$('tourB').textContent=tourOn?'Rundgang aus':'Rundgang zeigen'};
 $('rstB').onclick=()=>{vis.clear();save();updVis()};
-$('idxT').onclick=()=>$('idx').classList.toggle('open');
+const idxOpen=o=>{$('idx').classList.toggle('open',o);$('idxT').setAttribute('aria-expanded',o);$('idxT').textContent=o?'Index ✕':'Index ☰'};
+$('idxT').onclick=()=>idxOpen(!$('idx').classList.contains('open'));
 const W2=()=>[svg.clientWidth/2,svg.clientHeight/2];
 $('zi').onclick=()=>{touched=true;zoomAt(...W2(),1.4)};$('zo').onclick=()=>{touched=true;zoomAt(...W2(),1/1.4)};$('zf').onclick=()=>{touched=false;fit()};
 
@@ -293,7 +304,7 @@ svg.addEventListener('pointerdown',e=>{P.set(e.pointerId,[e.clientX,e.clientY]);
 svg.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
  if(P.size===1){const dx=e.clientX-o[0],dy=e.clientY-o[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){touched=true;v.x+=dx;v.y+=dy;apply();tip.style.display='none'}}
  else if(P.size===2){const[a,b]=[...P.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);touched=true;zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,d/pinch);pinch=d;moved=99}});
-const up=e=>{P.delete(e.pointerId);if(!P.size){svg.classList.remove('drag');if(moved<=4){if(down)select(+down.dataset.n);else if(e.type==='pointerup'&&mob())$('idx').classList.remove('open')}down=null}};
+const up=e=>{P.delete(e.pointerId);if(!P.size){svg.classList.remove('drag');if(moved<=4){if(down)select(+down.dataset.n);else if(e.type==='pointerup'&&(mob()||land()))idxOpen(false)}down=null}};
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 svg.addEventListener('wheel',e=>{e.preventDefault();touched=true;zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015))},{passive:false});
 addEventListener('keydown',e=>{if(e.key==='Escape')select(null);if(sel&&!/INPUT|TEXTAREA/.test(e.target.tagName)){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}});
@@ -302,8 +313,8 @@ const ro=new ResizeObserver(()=>{touched?apply():fit()});ro.observe(svg);
 function fromHash(){const m=/^#station-(\d{1,2})$/.exec(location.hash);const n=m&&+m[1];if(!n||n<1||n>NS)return false;
  here=n;vis.add(n);save();updVis();hidden.clear();filt();const nx=n%NS+1;wp=true;select(nx,false);touched=false;fit();
  {const a=S[n-1].p,b=S[nx-1].p,W=svg.clientWidth,H=svg.clientHeight,span=Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]),120);
-  const avail=mob()?Math.min(W,H*.3)-60:Math.min(W-700,H-200);v.k=Math.min(fitK*(mob()?2.6:1.8),Math.max(fitK,avail/span));
-  const cx=mob()?W/2:300+(W-680)/2,cy=mob()?H*.24:H/2;v.x=cx-(a[0]+b[0])/2*v.k;v.y=cy-(a[1]+b[1])/2*v.k;touched=true;apply()}
+  const avail=mob()?Math.min(W,H*.3)-60:Math.min(W-LW()-400,H-200);v.k=Math.min(fitK*(mob()?2.6:1.8),Math.max(fitK,avail/span));
+  const cx=mob()?W/2:LW()+(W-LW()-380)/2,cy=mob()?H*.24:H/2;v.x=cx-(a[0]+b[0])/2*v.k;v.y=cy-(a[1]+b[1])/2*v.k;touched=true;apply()}
  const s=S[n-1],t=S[nx-1];$('tt').textContent=n===1?'Willkommen bei der HTL Wolfsberg!':`Station ${n} · ${s.name} – abgehakt!`+(s.q?' Hier wartet eine Rätselfrage.':'');
  $('ts').textContent=n===NS?'Zum Schluss: zurück zum Empfang – dort wartet dein Goodie.':`Folge der pinken Linie zu Station ${nx}: ${t.name}${t.room.startsWith('E')?' ('+t.room+')':''}.`;
  toast.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove('show'),7000);return true}
