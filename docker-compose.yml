@@ -1,0 +1,17 @@
+# Aufruf im Repo-Root:  docker compose run --rm qr
+services:
+  qr:
+    build: ./qr-blaetter
+    volumes:
+      - .:/repo
+    working_dir: /repo/qr-blaetter
+    command: python build.py
+  web:
+    # Karte lokal ansehen: docker compose up web  →  http://localhost:8000/#station-5
+    image: python:3.12-slim
+    volumes:
+      - .:/repo:ro
+    working_dir: /repo
+    command: python -m http.server 8000
+    ports:
+      - "8000:8000"

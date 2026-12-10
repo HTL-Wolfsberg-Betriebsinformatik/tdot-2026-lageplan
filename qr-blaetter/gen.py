@@ -1,6 +1,6 @@
 """Erzeugt die A4-QR-Blätter (eine Seite pro Station) als HTML.
 Aufruf:  python3 gen.py [dark|light] [BASIS-URL]
-Danach:  python3 pdf.py   (macht aus den HTML-Dateien die PDFs)
+Alles auf einmal (empfohlen): python3 build.py  bzw. docker compose run --rm qr
 Stationsdaten kommen aus data.py – dort Stationen ändern, nicht hier."""
 import heapq, math, sys, html, os, segno
 import numpy as np, cv2
@@ -9,7 +9,7 @@ from data import AREA, DEP, S, NS, BLK, RM, N, ROAD, SPUR, URL as DEFAULT_URL
 LIGHT = len(sys.argv) > 1 and sys.argv[1] == "light"
 URL = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_URL
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONT = os.path.join(HERE, "node_modules/@fontsource")
+FONT = os.path.join(HERE, "fonts")
 
 ADJ = {}
 for a, b in ROAD + SPUR:
@@ -134,8 +134,8 @@ def page(s):
 </section>'''
 
 def ff(fam, w, f): return f'@font-face{{font-family:{fam};font-weight:{w};src:url(file://{FONT}/{f})}}'
-css = '\n'.join([ff('BC', w, f'barlow-condensed/files/barlow-condensed-latin-{w}-normal.woff2') for w in (600, 700, 800)] +
-                [ff('B', w, f'barlow/files/barlow-latin-{w}-normal.woff2') for w in (400, 600)]) + f'''
+css = '\n'.join([ff('BC', w, f'barlow-condensed-latin-{w}-normal.woff2') for w in (600, 700, 800)] +
+                [ff('B', w, f'barlow-latin-{w}-normal.woff2') for w in (400, 600)]) + f'''
 @page{{size:A4;margin:0}}
 *{{box-sizing:border-box}}
 body{{margin:0;font-family:B,sans-serif;color:{C['ink']};-webkit-print-color-adjust:exact;print-color-adjust:exact}}

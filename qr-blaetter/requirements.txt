@@ -1,4 +1,6 @@
-segno
+playwright==1.64.1
+segno==1.6.6
 numpy
 opencv-python-headless
-playwright
+zxing-cpp
+pypdfium2
