@@ -18,13 +18,13 @@ Zielgruppe: Schüler:innen der 8./9. Schulstufe und Eltern, überwiegend am Hand
 | `index.html` | Die komplette Web-App: HTML, CSS, JS in **einer Datei**, kein Build, keine Bibliotheken |
 | `qr-blaetter/data.py` | **Single Source of Truth** für alle Stationsdaten, Bereiche, Grundriss und Gang-Graph |
 | `qr-blaetter/sync_map.py` | Schreibt die Daten aus `data.py` in `index.html` (Block zwischen `/*DATA*/` und `/*END*/`) |
-| `qr-blaetter/gen.py` | Erzeugt die A4-Blätter als HTML: `python3 gen.py dark` / `python3 gen.py light` (optional 2. Argument = Basis-URL) |
+| `qr-blaetter/gen.py` | Erzeugt die A4-Blätter als HTML: `python3 gen.py light` (optional 2. Argument = Basis-URL); die dunkle Variante wird nicht mehr verwendet |
 | `qr-blaetter/pdf.py` | Rendert `sheets_*.html` mit Playwright zu `qr-blaetter/pdf/*.pdf` |
 | `qr-blaetter/build.py` | Ein Befehl für alles (sync → gen → pdf → verify) |
 | `qr-blaetter/verify.py` | Prüft alle QR-Codes in den PDFs |
 | `qr-blaetter/fonts/` | Barlow / Barlow Condensed als woff2 (OFL) |
 | `qr-blaetter/Dockerfile`, `docker-compose.yml`, `.devcontainer/` | Umgebung ohne lokale Installation |
-| `qr-blaetter/pdf/` | Druckfertige PDFs (dunkel + druckerfreundlich), 18 Seiten A4 |
+| `qr-blaetter/pdf/` | Druckfertiges PDF (nur druckerfreundlich), 18 Seiten A4 |
 
 ## Wichtigste Regel: Datenfluss
 `data.py` → `sync_map.py` → `index.html` und `data.py` → `gen.py` → `pdf.py`.
@@ -46,9 +46,9 @@ Zielgruppe: Schüler:innen der 8./9. Schulstufe und Eltern, überwiegend am Hand
 ## Architektur `index.html`
 - Abschnitte in Lesereihenfolge: `<style>` global → Karte (`<svg id="map">`) → Kopf → Karten-Index (`nav.idx`) → Infokarte (`aside.card`) → HUD/Zoom → Toast → `<script>` am Ende, in `{ … }` gekapselt.
 - SVG: `#world` (Grundriss, Gänge, Routen; wird per `translate/scale` transformiert) und `#pins` (Marker in **Bildschirmkoordinaten**, damit sie beim Zoomen gleich groß bleiben – wie Blips).
-- Zustand: `v={x,y,k}` (Ansicht), `fitK`, `sel` (gewählte Station), `here` (Standort, Start = 1), `wp` (Wegpunkt aktiv), `hidden` (ausgeblendete Bereiche), `dep` (Fachrichtungsfilter), `vis` (besuchte Stationen).
+- Zustand: `v={x,y,k}` (Ansicht), `fitK`, `sel` (gewählte Station), `here` (Standort, Start = 1), `wp` (Wegpunkt aktiv), `hidden` (ausgeblendete Bereiche), `dep` (Fachrichtungsfilter), `vis` (besuchte Stationen), `goal` (nächste Station nach QR-Scan, für die Route).
 - Zentrale Funktionen: `apply()` (Transform + Marker positionieren), `fit()`, `zoomAt()`, `focus(s)`, `select(n)`, `route()`, `path(a,b)` (Dijkstra), `filt()`, `updVis()`, `step(±1)`, `fromHash()`.
-- QR-Einstieg: `#station-N` → `here=N`, **diese** Station wählen und hinzoomen, Toast mit Hinweis auf die nächste Station `N % NS + 1`. Kein automatisches Abhaken (nur per Button „Als besucht markieren“). Reagiert auch auf `hashchange`. Station 18 verweist zurück zum Empfang.
+- QR-Einstieg: `#station-N` → `here=N`, **diese** Station wählen (Infokarte), pinke Route zur nächsten Station `N % NS + 1` (`goal`), Toast. Kein automatisches Abhaken (nur per Button „Als besucht markieren“). Reagiert auch auf `hashchange`. Station 18 verweist zurück zum Empfang.
 - Persistenz nur `localStorage`, Schlüssel **`tdot-vis-v2`** (immer in `try/catch`). Bei geänderten Stationsnummern Schlüssel hochzählen (`-v3`).
 - Pan/Zoom/Pinch per Pointer Events ohne Bibliothek; Klick vs. Ziehen über Bewegungsschwelle 4 px.
 - Responsiv: Breakpoint **760 px**. Mobil: Index hinter „Index ☰“-Button, Infokarte als Bottom-Sheet, Marker etwas kleiner.
@@ -72,7 +72,7 @@ Voraussetzung: Docker Desktop. Python, Chromium usw. stecken im Image (`qr-blaet
 Basis `mcr.microsoft.com/playwright/python:v1.64.1-noble`; muss zur `playwright`-Version in `requirements.txt` passen).
 
 ```bash
-docker compose run --rm qr      # sync_map → gen (dark+light) → pdf → verify; Ergebnis in qr-blaetter/pdf/
+docker compose run --rm qr      # sync_map → gen (light) → pdf → verify; Ergebnis in qr-blaetter/pdf/
 docker compose up web           # Karte lokal: http://localhost:8000/#station-5  (Strg+C beendet)
 ```
 - `qr-blaetter/build.py` ist der eine Einstiegspunkt (bricht beim ersten Fehler ab, Exit-Code ≠ 0 wenn ein QR-Code nicht passt).

@@ -14,7 +14,7 @@ an dieser Station, die Station wird abgehakt und die Route zur nächsten Station
 |---|---|
 | `index.html` | Die komplette Karte (HTML, CSS, JavaScript in einer Datei, keine Abhängigkeiten) |
 | `qr-blaetter/data.py` | **Alle Stationsdaten**: Namen, Räume, Bereiche, Fachrichtungen, Rätselfragen, Grundriss-Koordinaten, Gänge |
-| `qr-blaetter/gen.py` | Erzeugt die A4-Blätter als HTML (dunkel oder druckerfreundlich) |
+| `qr-blaetter/gen.py` | Erzeugt die A4-Blätter als HTML (druckerfreundlich) |
 | `qr-blaetter/pdf.py` | Macht daraus die PDFs in `qr-blaetter/pdf/` |
 | `qr-blaetter/build.py` | Ein Befehl für alles: sync → Blätter → PDFs → QR-Prüfung |
 | `qr-blaetter/sync_map.py` | Überträgt geänderte Stationsdaten aus `data.py` in `index.html` |
