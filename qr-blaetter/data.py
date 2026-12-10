@@ -11,7 +11,7 @@ AREA = {
  'a6': (6, 'Automatisierung', '#e26bf0', '#ffffff', COG),
  'a7': (7, 'Robotik & KI', '#8b5cf6', '#ffffff', 'M11 1.5h2v3.5h4a3 3 0 0 1 3 3V16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h4zM8.7 9.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zm6.6 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM9 14.6v1.6h6v-1.6zM1.5 10h1.6v4H1.5zm19.4 0h1.6v4h-1.6z'),
  'a8': (8, 'Elektronik', '#f7a8c4', '#3a0d1f', 'M6.5 6.5h11v11h-11zM9 2.5h2v3H9zm4 0h2v3h-2zM9 18.5h2v3H9zm4 0h2v3h-2zM2.5 9h3v2h-3zm0 4h3v2h-3zm16-4h3v2h-3zm0 4h3v2h-3zM10 10v4h4v-4z'),
- 'a9': (9, 'Digital & Wirtschaft', '#16b8a0', '#ffffff', 'M7 6.5h10a5 5 0 0 1 5 5V14a3 3 0 0 1-5.5 1.7L15 13.5H9l-1.5 2.2A3 3 0 0 1 2 14v-2.5a5 5 0 0 1 5-5zM6.2 9.4V11H4.6v1.6h1.6v1.6h1.6v-1.6h1.6V11H7.8V9.4zm9.8.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm2.2 2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z'),
+ 'a9': (9, 'Digital & Wirtschaft', '#16b8a0', '#ffffff', 'M3 4h18a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5H3a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 3 4zm.5 2v9.5h17V6zM6 11.5h2.5V14H6zm4-2.5h2.5v5H10zm4-2h2.5v7H14zm-3.5 11h3v1.5H16V21H8v-1.5h2.5z'),  # Bildschirm mit Balkendiagramm
 }
 DEP = {'AT': ('Automatisierungstechnik', '#ff5a5a'), 'BI': ('Betriebsinformatik', '#4da3ff'), 'ME': ('Mechatronik', '#ffc93c'), 'WIM': ('Wirtschaftsingenieurwesen – Maschinenbau', '#3ddc84')}
 # (Nr, Name, Raum, Bereich, Position, Fachrichtungen, Beschreibung, Rätselfrage oder None)
