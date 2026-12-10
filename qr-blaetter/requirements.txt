@@ -1,0 +1,4 @@
+segno
+numpy
+opencv-python-headless
+playwright

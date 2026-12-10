@@ -1,0 +1,1 @@
+{ "private": true, "description": "Schriften für die QR-Blätter", "dependencies": { "@fontsource/barlow": "^5.0.0", "@fontsource/barlow-condensed": "^5.0.0" } }
