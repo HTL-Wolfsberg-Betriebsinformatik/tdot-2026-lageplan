@@ -44,14 +44,14 @@ Zielgruppe: Schüler:innen der 8./9. Schulstufe und Eltern, überwiegend am Hand
 - `URL` = Basis-URL für die QR-Codes (GitHub-Pages-Adresse mit abschließendem `/`).
 
 ## Architektur `index.html`
-- Abschnitte in Lesereihenfolge: `<style>` global → Karte (`<svg id="map">`) → Kopf → Karten-Index (`nav.idx`) → Infokarte (`aside.card`) → HUD/Zoom → Toast → `<script>` am Ende, in `{ … }` gekapselt.
+- Abschnitte in Lesereihenfolge: `<style>` global → Karte (`<svg id="map">`) → Kopf → Menü (`nav.idx`: Fachrichtung, besuchte Stationen) → Infokarte (`aside.card`) → HUD/Zoom → Toast → `<script>` am Ende, in `{ … }` gekapselt.
 - SVG: `#world` (Grundriss, Gänge, Routen; wird per `translate/scale` transformiert) und `#pins` (Marker in **Bildschirmkoordinaten**, damit sie beim Zoomen gleich groß bleiben – wie Blips).
-- Zustand: `v={x,y,k}` (Ansicht), `fitK`, `sel` (gewählte Station), `here` (Standort, Start = 1), `wp` (Wegpunkt aktiv), `hidden` (ausgeblendete Bereiche), `dep` (Fachrichtungsfilter), `vis` (besuchte Stationen), `goal` (nächste Station nach QR-Scan, für die Route).
-- Zentrale Funktionen: `apply()` (Transform + Marker positionieren), `fit()`, `zoomAt()`, `focus(s)`, `select(n)`, `route()`, `path(a,b)` (Dijkstra), `filt()`, `updVis()`, `step(±1)`, `fromHash()`.
+- Zustand: `v={x,y,k}` (Ansicht), `fitK`, `sel` (gewählte Station), `here` (Standort, Start = 1), `wp` (Wegpunkt aktiv), `dep` (Fachrichtungsfilter), `vis` (besuchte Stationen), `goal` (nächste Station nach QR-Scan, für die Route).
+- Zentrale Funktionen: `apply()` (Transform + Marker positionieren), `fit()`, `zoomAt()`, `focus(s)`, `select(n)`, `route()`, `path(a,b)` (Dijkstra), `filt()`, `updVis()`, `fromHash()`.
 - QR-Einstieg: `#station-N` → `here=N`, **diese** Station wählen (Infokarte), pinke Route zur nächsten Station `N % NS + 1` (`goal`), Toast. Kein automatisches Abhaken (nur per Button „Als besucht markieren“). Reagiert auch auf `hashchange`. Station 18 verweist zurück zum Empfang.
 - Persistenz nur `localStorage`, Schlüssel **`tdot-vis-v2`** (immer in `try/catch`). Bei geänderten Stationsnummern Schlüssel hochzählen (`-v3`).
 - Pan/Zoom/Pinch per Pointer Events ohne Bibliothek; Klick vs. Ziehen über Bewegungsschwelle 4 px.
-- Responsiv: Breakpoint **760 px**. Mobil: Index hinter „Index ☰“-Button, Infokarte als Bottom-Sheet, Marker etwas kleiner.
+- Responsiv: Breakpoint **760 px**. Mobil: Menü hinter ☰-Button rechts oben (auch im Querformat bis 520 px Höhe), Infokarte als kompaktes Bottom-Sheet, Marker etwas kleiner.
 
 ## Gestaltung
 - Grundfarben: Hintergrund `#07111c`, Text `#eef4fb`, gedämpft `#8fa6bd`, Panels `rgba(8,18,30,.88)`.

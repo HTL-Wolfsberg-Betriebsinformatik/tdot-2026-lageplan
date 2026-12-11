@@ -34,7 +34,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mk .b{transition:transform .18s}
 .mk:hover .b,.mk.sel .b{transform:scale(1.18)}
 .mk.dim{opacity:.22}
-.mk.off{display:none}
 .mk .pl{opacity:0;fill:none;stroke-width:3}
 .mk.sel .pl{opacity:1;animation:pl 1.6s ease-out infinite}
 @keyframes pl{from{r:18;opacity:.9}to{r:34;opacity:0}}
@@ -77,12 +76,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .idx{position:fixed;left:20px;top:100px;width:290px;max-height:calc(100% - 276px);overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px;backdrop-filter:blur(8px);z-index:3}
 .idx h2{margin:0 0 8px;font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-.idx h3{margin:12px 0 6px;font-size:14px;color:var(--mut);font-weight:600}
-.cat{display:flex;align-items:center;gap:10px;width:100%;min-height:32px;font-size:14px;line-height:1.2;padding:4px 8px;border:0;border-radius:9px;background:none;text-align:left}
-.cat:hover{background:rgba(255,255,255,.06)}
-.cat.off{opacity:.35}
-.cat svg{flex:none}
-.cat .c{margin-left:auto;color:var(--mut);font-family:"Barlow Condensed";font-weight:600}
 .deps{display:flex;flex-wrap:wrap;gap:6px}
 .dep{min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);font:700 14px "Barlow Condensed";display:flex;align-items:center;gap:6px}
 .dep i{width:9px;height:9px;border-radius:3px;display:block}
@@ -98,44 +91,38 @@ button{font:inherit;color:inherit;cursor:pointer}
 .note b{color:#ff8a3d}
 #idxT{display:none;position:fixed;right:12px;top:12px;z-index:6;width:44px;height:44px;justify-content:center;align-items:center;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--pan);font-size:22px;line-height:1}
 </style>
-<nav class="idx" id="idx" aria-label="Karten-Index">
-  <h2>Karten-Index · 9 Bereiche</h2>
-  <div id="cats"></div>
-  <h3>Stationen für meine Fachrichtung</h3>
+<nav class="idx" id="idx" aria-label="Menü">
+  <h2>Stationen für meine Fachrichtung</h2>
   <div class="deps" id="deps"></div>
   <p class="depn" id="depn"></p>
   <div class="prog">
     <div class="cd" style="display:flex;justify-content:space-between;font-weight:700;font-size:16px"><span>Besuchte Stationen</span><span id="pc">0 / 18</span></div>
     <div class="bar"><i id="pb"></i></div>
-    <div class="cd" style="display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-top:8px;color:#ffc93c"><span>Rätsel-Stationen gefunden</span><span id="rc">0 / 9</span></div>
     <div class="row2"><button class="sbtn" id="tourB">Rundgang zeigen</button><button class="sbtn" id="rstB">Zurücksetzen</button></div>
   </div>
   <p class="note">Weitere Stationen im 1. Stock ▲ <b>Physik &amp; Chemie</b> · <b style="color:#4da3ff">Informatikräume 1 &amp; 2</b> mit ausgewählten Projekten der Betriebsinformatik</p>
-  <p class="note"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#ffc93c;color:#07111c;text-align:center;font:800 11px/14px 'Barlow Condensed'">?</span> = Rätsel-Station (eine pro Bereich)</p>
 </nav>
 
 <style>
-.card{position:fixed;right:20px;top:20px;width:360px;max-height:calc(100% - 96px);overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(8px);z-index:4;transform:translateX(0);transition:transform .25s,opacity .25s}
+.card{position:fixed;right:20px;top:20px;width:300px;max-height:calc(100% - 96px);overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(8px);z-index:4;transform:translateX(0);transition:transform .25s,opacity .25s}
 .card.hide{transform:translateX(30px);opacity:0;pointer-events:none}
-.ch{position:relative;padding:18px 18px 14px;background:linear-gradient(135deg,var(--cc) 0%,transparent 130%);border-radius:16px 16px 0 0}
+.ch{position:relative;padding:10px 14px 10px;background:linear-gradient(135deg,var(--cc) 0%,transparent 130%);border-radius:16px 16px 0 0}
 .ch .k{padding-right:40px;font:600 14px "Barlow Condensed";opacity:.9;display:flex;align-items:center;gap:8px}
-.ch h2{margin:6px 0 0;font-size:clamp(26px,2.4vw,34px);hyphens:auto;overflow-wrap:anywhere;line-height:1.02;font-weight:800;text-transform:uppercase;text-wrap:balance;text-shadow:0 2px 10px rgba(0,0,0,.45)}
-.ch .rm{margin-top:6px;font:600 15px "Barlow Condensed";opacity:.95}.here{display:none;margin-left:6px;padding:1px 8px;border-radius:6px;background:#07111c;color:var(--teal);font-weight:700}
-.x{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:10px;border:0;background:rgba(0,0,0,.3);font-size:20px;line-height:1}
-.cb{padding:14px 18px 18px}
-.cb p{margin:0 0 12px;font-size:16px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.ch h2{margin:3px 0 0;padding-right:40px;font-size:24px;hyphens:auto;overflow-wrap:anywhere;line-height:1.02;font-weight:800;text-transform:uppercase;text-wrap:balance;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.ch .rm{margin-top:3px;font:600 15px "Barlow Condensed";opacity:.95}.here{display:none;margin-left:6px;padding:1px 8px;border-radius:6px;background:#07111c;color:var(--teal);font-weight:700}
+.x{position:absolute;right:8px;top:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:#07111c;color:#fff;font-size:24px;line-height:1}
+.cb{padding:10px 14px 12px}
+.cb p{margin:0 0 8px;font-size:15px;line-height:1.35}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .tag{font:700 13px "Barlow Condensed";padding:2px 8px;border-radius:6px;color:#07111c}
-.q{border:1px dashed rgba(255,201,60,.55);border-radius:10px;padding:10px 12px;margin-bottom:14px;background:rgba(255,201,60,.06)}
+.q{border:1px dashed rgba(255,201,60,.55);border-radius:10px;padding:6px 10px;margin-bottom:10px;line-height:1.35;background:rgba(255,201,60,.06)}
 .q .cd{color:#ffc93c;font-weight:700;font-size:14px}
-.q div+div{font-size:15px;margin-top:2px}
+.q div+div{font-size:14px;margin-top:2px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:600;font-size:14px}
+.btn{min-height:42px;padding:0 6px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:600;font-size:14px}
 .btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
 .btn.pri.on{background:transparent;color:var(--pink)}
 .btn.vis{border-color:var(--teal);color:var(--teal)}
-.nav2{display:flex;gap:8px;margin-top:8px}
-.nav2 .btn{flex:1}
 </style>
 <aside class="card hide" id="card" aria-live="polite">
   <div class="ch" id="ch">
@@ -152,7 +139,6 @@ button{font:inherit;color:inherit;cursor:pointer}
       <button class="btn pri" id="wpB">Wegpunkt setzen</button>
       <button class="btn" id="visB">Als besucht markieren</button>
     </div>
-    <div class="nav2"><button class="btn" id="prvB">◂ Vorherige</button><button class="btn" id="nxtB">Nächste ▸</button></div>
   </div>
 </aside>
 
@@ -169,9 +155,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   #idxT{display:flex}
   .idx{left:12px;right:12px;width:auto;top:64px;max-height:60%;display:none}
   .idx.open{display:block}
-  .card{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58%;border-radius:16px 16px 0 0}
+  .card{left:0;right:0;top:auto;bottom:0;width:auto;max-height:54%;border-radius:16px 16px 0 0}
   .card.hide{transform:translateY(40px)}
-  .ch h2{font-size:28px}
   .hint{display:none}
   .hud{left:12px;bottom:12px}
 }
@@ -180,13 +165,13 @@ button{font:inherit;color:inherit;cursor:pointer}
   .top{top:10px}.top h1{font-size:26px}.top p{font-size:12px}
   .top p{max-width:calc(100vw - 90px)}
   #idxT{display:flex;right:20px;top:14px}
-  .card{top:68px;max-height:calc(100% - 80px)}
+  .card{top:68px;max-height:calc(100% - 74px)}
   .idx{left:auto;right:20px;top:68px;max-height:calc(100% - 80px);display:none;z-index:5}
   .hint{display:none}
   .idx.open{display:block}
 }
 </style>
-<button id="idxT" aria-controls="idx" aria-expanded="false" aria-label="Index öffnen">☰</button>
+<button id="idxT" aria-controls="idx" aria-expanded="false" aria-label="Menü öffnen">☰</button>
 <div class="hint"><span><kbd>Ziehen</kbd>verschieben</span><span><kbd>Scrollen</kbd>zoomen</span><span><kbd>Klick</kbd>Info</span></div>
 <div class="hud">  <button class="zb" id="zi" aria-label="Hineinzoomen">+</button><button class="zb" id="zo" aria-label="Herauszoomen">−</button><button class="zb" id="zf" aria-label="Karte zentrieren">⌖</button></div>
 <div class="tip" id="tip"></div>
@@ -230,7 +215,7 @@ h=`<text x="875" y="465" text-anchor="middle" fill="#3f7a60" font-family="Barlow
 for(const r of RM)if(r[4]&&r[4]>1){const s=S[r[4]-1];h+=`<text class="rm-t" x="${r[0]+8}" y="${r[1]+r[3]-9}">${s.room}</text>`}
 $('labels').innerHTML=h;
 
-let vis=new Set(),hidden=new Set(),dep=null,sel=null,wp=false,tourOn=false,goal=null; // goal: nächste Station nach QR-Scan
+let vis=new Set(),dep=null,sel=null,wp=false,tourOn=false,goal=null; // goal: nächste Station nach QR-Scan
 try{vis=new Set(JSON.parse(localStorage.getItem('tdot-vis-v2')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('tdot-vis-v2',JSON.stringify([...vis]))}catch(e){}};
 
@@ -249,17 +234,19 @@ const v={x:0,y:0,k:1};let fitK=1,touched=false;
 const mob=()=>innerWidth<=760;
 const land=()=>!mob()&&innerHeight<=520; // Handy quer: Index eingeklappt
 const FB=[65,148,1507,730]; // Umriss der Gebäude (x,y,b,h) – darauf zoomt fit()
+const CW=320; // Platz rechts für die Infokarte (Desktop/quer)
+const mapH=()=>svg.clientHeight-70-(sel?card.offsetHeight:0); // Handy hoch: freie Höhe zwischen Kopf und Infokarte
 const LW=()=>land()?80:300; // links freier Platz (Index bzw. Zoom-Leiste)
 function apply(){world.setAttribute('transform',`translate(${v.x} ${v.y}) scale(${v.k})`);
  const ms=mob()?Math.min(1,.62+v.k/fitK*.12):1;for(const m of M)m.g.setAttribute('transform',`translate(${v.x+m.s.p[0]*v.k} ${v.y+m.s.p[1]*v.k}) scale(${ms})`);
  const ME=mePos();me.setAttribute('transform',`translate(${v.x+ME[0]*v.k} ${v.y+ME[1]*v.k})`);
  svg.classList.toggle('zin',v.k>fitK*1.45)}
-function fit(){const W=svg.clientWidth,H=svg.clientHeight;const lw=mob()?0:land()?80:320,rw=(!mob()&&sel)?380:0,top=mob()?70:land()?60:100,bot=mob()?(sel?H*.55:60):land()?10:70;
- const pad=mob()?12:30,aw=W-lw-rw-2*pad,ah=H-top-bot,[bx,by,bw,bh]=FB;fitK=Math.max(.2,Math.min(aw/bw,ah/bh));v.k=fitK;v.x=lw+pad+(aw-bw*v.k)/2-bx*v.k;v.y=top+(ah-bh*v.k)/2-by*v.k;apply()}
+function fit(){const W=svg.clientWidth,H=svg.clientHeight;const lw=mob()?0:land()?80:320,rw=(!mob()&&sel)?CW:0,top=mob()?70:land()?60:100,bot=mob()?(sel?card.offsetHeight+10:60):land()?10:70;
+ const pad=mob()?24:30,aw=W-lw-rw-2*pad,ah=H-top-bot,[bx,by,bw,bh]=FB;fitK=Math.max(.2,Math.min(aw/bw,ah/bh));v.k=fitK;v.x=lw+pad+(aw-bw*v.k)/2-bx*v.k;v.y=top+(ah-bh*v.k)/2-by*v.k;apply()}
 function zoomAt(sx,sy,f){const nk=Math.min(fitK*5,Math.max(fitK*.7,v.k*f));v.x=sx-(sx-v.x)*nk/v.k;v.y=sy-(sy-v.y)*nk/v.k;v.k=nk;apply()}
 let anim=0;
-function focus(s){const W=svg.clientWidth,H=svg.clientHeight;const cx=mob()?W/2:LW()+(W-LW()-380)/2,cy=mob()?H*.26:H/2;
- const sx=v.x+s.p[0]*v.k,sy=v.y+s.p[1]*v.k;const free=mob()?(sy>70&&sy<H*.42&&sx>20&&sx<W-20):(sx>LW()&&sx<W-400&&sy>100&&sy<H-70);if(free)return;
+function focus(s){const W=svg.clientWidth,H=svg.clientHeight;const cx=mob()?W/2:LW()+(W-LW()-CW)/2,cy=mob()?70+mapH()/2:H/2;
+ const sx=v.x+s.p[0]*v.k,sy=v.y+s.p[1]*v.k;const free=mob()?(sy>70&&sy<60+mapH()&&sx>20&&sx<W-20):(sx>LW()&&sx<W-CW-20&&sy>100&&sy<H-70);if(free)return;
  const x0=v.x,y0=v.y,x1=cx-s.p[0]*v.k,y1=cy-s.p[1]*v.k,t0=performance.now();cancelAnimationFrame(anim);
  const st=t=>{const u=Math.min(1,(t-t0)/350),e=1-(1-u)**3;v.x=x0+(x1-x0)*e;v.y=y0+(y1-y0)*e;apply();if(u<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
 
@@ -275,25 +262,20 @@ function select(n,doFocus=true){sel=n?S[n-1]:null;M.forEach(m=>m.g.classList.tog
  route();updVis();if(doFocus)focus(sel)}
 function route(){const on=wp&&sel&&sel.n!==here,t=on?sel.n:goal;const d=t&&t!==here?pd(path('s'+here,'s'+t)):'';$('route').setAttribute('d',d);$('routeG').setAttribute('d',d);
  $('wpB').textContent=on?'Wegpunkt entfernen':'Wegpunkt setzen';$('wpB').classList.toggle('on',on)}
-function updVis(){M.forEach(m=>m.g.classList.toggle('vis',vis.has(m.s.n)));const rq=S.filter(s=>s.q),rd=rq.filter(s=>vis.has(s.n)).length;$('pc').textContent=`${vis.size} / ${NS}`;$('pb').style.width=vis.size/NS*100+'%';$('rc').textContent=`${rd} / ${rq.length}`;
+function updVis(){M.forEach(m=>m.g.classList.toggle('vis',vis.has(m.s.n)));$('pc').textContent=`${vis.size} / ${NS}`;$('pb').style.width=vis.size/NS*100+'%';
  if(sel){const on=vis.has(sel.n);$('visB').textContent=on?'Besucht ✓':'Als besucht markieren';$('visB').classList.toggle('vis',on)}}
-function filt(){M.forEach(m=>{m.g.classList.toggle('off',hidden.has(m.s.cat));m.g.classList.toggle('dim',!!dep&&!(m.s.dep.includes(dep)||m.s.dep.includes('ALLE')))});
- document.querySelectorAll('.cat').forEach(b=>{b.classList.toggle('off',hidden.has(b.dataset.c));b.setAttribute('aria-pressed',!hidden.has(b.dataset.c))});
+function filt(){M.forEach(m=>{m.g.classList.toggle('dim',!!dep&&!(m.s.dep.includes(dep)||m.s.dep.includes('ALLE')))});
  document.querySelectorAll('.dep').forEach(b=>{b.classList.toggle('on',b.dataset.d===dep);b.setAttribute('aria-pressed',b.dataset.d===dep)});
  $('depn').textContent=dep?`${DEP[dep].n}: ${S.filter(s=>s.dep.includes(dep)||s.dep.includes('ALLE')).length} Stationen`:'Tippe auf eine Fachrichtung, um passende Stationen hervorzuheben.'}
 
-$('cats').innerHTML=Object.entries(AREA).map(([k,c])=>`<button class="cat" data-c="${k}"><svg width="30" height="30" viewBox="-16 -16 32 32"><circle r="14" fill="${c.col}" stroke="#fff" stroke-width="2"/><g transform="translate(-8.4 -8.4) scale(.7)">${ico(k)}</g></svg><span>${c.n} · ${c.name}</span><span class="c">${S.filter(s=>s.cat===k).length}</span></button>`).join('');
 $('deps').innerHTML=Object.entries(DEP).map(([k,d])=>`<button class="dep" data-d="${k}" title="${d.n}"><i style="background:${d.c}"></i>${k}</button>`).join('');
-$('cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;const c=b.dataset.c;hidden.has(c)?hidden.delete(c):hidden.add(c);if(sel&&hidden.has(sel.cat))select(null);filt()};
 $('deps').onclick=e=>{const b=e.target.closest('.dep');if(!b)return;dep=dep===b.dataset.d?null:b.dataset.d;filt()};
 $('cx').onclick=()=>select(null);
 $('wpB').onclick=()=>{wp=!wp;route()};
 $('visB').onclick=()=>{vis.has(sel.n)?vis.delete(sel.n):vis.add(sel.n);save();updVis()};
-const step=d=>{let n=sel?sel.n:0;for(let i=0;i<NS;i++){n=((n-1+d+NS)%NS)+1;if(!hidden.has(S[n-1].cat))break}const w=wp;select(n);wp=w;route()};
-$('prvB').onclick=()=>step(-1);$('nxtB').onclick=()=>step(1);
 $('tourB').onclick=()=>{tourOn=!tourOn;let pts=[];if(tourOn){for(let i=1;i<=NS;i++)pts=pts.concat(path('s'+i,'s'+(i%NS+1)))}$('tour').setAttribute('d',tourOn?pd(pts):'');$('tourB').classList.toggle('on',tourOn);$('tourB').textContent=tourOn?'Rundgang aus':'Rundgang zeigen'};
 $('rstB').onclick=()=>{vis.clear();save();updVis()};
-const idxOpen=o=>{$('idx').classList.toggle('open',o);$('idxT').setAttribute('aria-expanded',o);$('idxT').textContent=o?'✕':'☰';$('idxT').setAttribute('aria-label',o?'Index schließen':'Index öffnen')};
+const idxOpen=o=>{$('idx').classList.toggle('open',o);$('idxT').setAttribute('aria-expanded',o);$('idxT').textContent=o?'✕':'☰';$('idxT').setAttribute('aria-label',o?'Menü schließen':'Menü öffnen')};
 $('idxT').onclick=()=>idxOpen(!$('idx').classList.contains('open'));
 const W2=()=>[svg.clientWidth/2,svg.clientHeight/2];
 $('zi').onclick=()=>{touched=true;zoomAt(...W2(),1.4)};$('zo').onclick=()=>{touched=true;zoomAt(...W2(),1/1.4)};$('zf').onclick=()=>{touched=false;fit()};
@@ -312,14 +294,14 @@ svg.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.g
 const up=e=>{P.delete(e.pointerId);if(!P.size){svg.classList.remove('drag');if(moved<=4){if(down)select(+down.dataset.n);else if(e.type==='pointerup'&&(mob()||land()))idxOpen(false)}down=null}};
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 svg.addEventListener('wheel',e=>{e.preventDefault();touched=true;zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015))},{passive:false});
-addEventListener('keydown',e=>{if(e.key==='Escape')select(null);if(sel&&!/INPUT|TEXTAREA/.test(e.target.tagName)){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}});
+addEventListener('keydown',e=>{if(e.key==='Escape')select(null)});
 const ro=new ResizeObserver(()=>{touched?apply():fit()});ro.observe(svg);
 
 function fromHash(){const m=/^#station-(\d{1,2})$/.exec(location.hash);const n=m&&+m[1];if(!n||n<1||n>NS)return false;
- here=n;hidden.clear();filt();const nx=n%NS+1;goal=nx;wp=false;select(n,false);touched=false;fit(); // QR: aktuelle Station zeigen + Weg zur nächsten, nicht abhaken
+ here=n;const nx=n%NS+1;goal=nx;wp=false;select(n,false);touched=false;fit(); // QR: aktuelle Station zeigen + Weg zur nächsten, nicht abhaken
  {const a=S[n-1].p,b=S[nx-1].p,W=svg.clientWidth,H=svg.clientHeight,span=Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]),120);
-  const avail=mob()?Math.min(W,H*.3)-60:Math.min(W-LW()-400,H-200);v.k=Math.min(fitK*(mob()?2.6:1.8),Math.max(fitK,avail/span));
-  const cx=mob()?W/2:LW()+(W-LW()-380)/2,cy=mob()?H*.24:H/2;v.x=cx-(a[0]+b[0])/2*v.k;v.y=cy-(a[1]+b[1])/2*v.k;touched=true;apply()}
+  const avail=mob()?Math.min(W,mapH())-100:Math.min(W-LW()-CW-20,H-200);v.k=Math.min(fitK*(mob()?2.6:1.8),Math.max(fitK,avail/span));
+  const cx=mob()?W/2:LW()+(W-LW()-CW)/2,cy=mob()?70+mapH()/2:H/2;v.x=cx-(a[0]+b[0])/2*v.k;v.y=cy-(a[1]+b[1])/2*v.k;touched=true;apply()}
  const s=S[n-1],t=S[nx-1];$('tt').textContent=n===1?'Willkommen bei der HTL Wolfsberg!':`Du bist bei Station ${n} · ${s.name}`;
  $('ts').textContent=n===NS?'Letzte Station – danach zurück zum Empfang, dort wartet dein Goodie.':`Folge der pinken Linie zu Station ${nx}: ${t.name}${t.room.startsWith('E')?' ('+t.room+')':''}.`;
  toast.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove('show'),7000);return true}
