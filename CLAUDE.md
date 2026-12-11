@@ -46,9 +46,9 @@ Zielgruppe: Schüler:innen der 8./9. Schulstufe und Eltern, überwiegend am Hand
 ## Architektur `index.html`
 - Abschnitte in Lesereihenfolge: `<style>` global → Karte (`<svg id="map">`) → Kopf → Menü (`nav.idx`: Fachrichtung, besuchte Stationen) → Infokarte (`aside.card`) → HUD/Zoom → Toast → `<script>` am Ende, in `{ … }` gekapselt.
 - SVG: `#world` (Grundriss, Gänge, Routen; wird per `translate/scale` transformiert) und `#pins` (Marker in **Bildschirmkoordinaten**, damit sie beim Zoomen gleich groß bleiben – wie Blips).
-- Zustand: `v={x,y,k}` (Ansicht), `fitK`, `sel` (gewählte Station), `here` (Standort, Start = 1), `wp` (Wegpunkt aktiv), `dep` (Fachrichtungsfilter), `vis` (besuchte Stationen), `goal` (nächste Station nach QR-Scan, für die Route).
+- Zustand: `v={x,y,k}` (Ansicht), `fitK`, `sel` (gewählte Station), `here` (Standort, Start = 1), `wp` (Wegpunkt aktiv), `dep` (Fachrichtungsfilter), `vis` (besuchte Stationen).
 - Zentrale Funktionen: `apply()` (Transform + Marker positionieren), `fit()`, `zoomAt()`, `focus(s)`, `select(n)`, `route()`, `path(a,b)` (Dijkstra), `filt()`, `updVis()`, `fromHash()`.
-- QR-Einstieg: `#station-N` → `here=N`, **diese** Station wählen (Infokarte), pinke Route zur nächsten Station `N % NS + 1` (`goal`), Toast. Kein automatisches Abhaken (nur per Button „Als besucht markieren“). Reagiert auch auf `hashchange`. Station 18 verweist zurück zum Empfang.
+- QR-Einstieg: `#station-N` → `here=N`, **diese** Station wählen (Infokarte), hinzoomen, Toast nennt die nächste Station `N % NS + 1`. Keine automatische Route (nur per „Wegpunkt setzen“). Kein automatisches Abhaken (nur per Button „Als besucht markieren“). Reagiert auch auf `hashchange`. Station 18 verweist zurück zum Empfang.
 - Persistenz nur `localStorage`, Schlüssel **`tdot-vis-v2`** (immer in `try/catch`). Bei geänderten Stationsnummern Schlüssel hochzählen (`-v3`).
 - Pan/Zoom/Pinch per Pointer Events ohne Bibliothek; Klick vs. Ziehen über Bewegungsschwelle 4 px.
 - Responsiv: Breakpoint **760 px**. Mobil: Menü hinter ☰-Button rechts oben (auch im Querformat bis 520 px Höhe), Infokarte als kompaktes Bottom-Sheet, Marker etwas kleiner.

@@ -215,7 +215,7 @@ h=`<text x="875" y="465" text-anchor="middle" fill="#3f7a60" font-family="Barlow
 for(const r of RM)if(r[4]&&r[4]>1){const s=S[r[4]-1];h+=`<text class="rm-t" x="${r[0]+8}" y="${r[1]+r[3]-9}">${s.room}</text>`}
 $('labels').innerHTML=h;
 
-let vis=new Set(),dep=null,sel=null,wp=false,tourOn=false,goal=null; // goal: nächste Station nach QR-Scan
+let vis=new Set(),dep=null,sel=null,wp=false,tourOn=false;
 try{vis=new Set(JSON.parse(localStorage.getItem('tdot-vis-v2')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('tdot-vis-v2',JSON.stringify([...vis]))}catch(e){}};
 
@@ -260,7 +260,7 @@ function select(n,doFocus=true){sel=n?S[n-1]:null;M.forEach(m=>m.g.classList.tog
  $('cqb').style.display=sel.q?'':'none';if(sel.q){$('cqn').textContent=`Rätsel-Station · Bereich ${c.n}`;$('cq').textContent=sel.q}
  $('wpB').disabled=sel.n===here;$('wpB').style.opacity=sel.n===here?.4:1;$('chere').style.display=sel.n===here?'inline-block':'none';
  route();updVis();if(doFocus)focus(sel)}
-function route(){const on=wp&&sel&&sel.n!==here,t=on?sel.n:goal;const d=t&&t!==here?pd(path('s'+here,'s'+t)):'';$('route').setAttribute('d',d);$('routeG').setAttribute('d',d);
+function route(){const on=wp&&sel&&sel.n!==here;const d=on?pd(path('s'+here,'s'+sel.n)):'';$('route').setAttribute('d',d);$('routeG').setAttribute('d',d);
  $('wpB').textContent=on?'Wegpunkt entfernen':'Wegpunkt setzen';$('wpB').classList.toggle('on',on)}
 function updVis(){M.forEach(m=>m.g.classList.toggle('vis',vis.has(m.s.n)));$('pc').textContent=`${vis.size} / ${NS}`;$('pb').style.width=vis.size/NS*100+'%';
  if(sel){const on=vis.has(sel.n);$('visB').textContent=on?'Besucht ✓':'Als besucht markieren';$('visB').classList.toggle('vis',on)}}
@@ -298,12 +298,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape')select(null)});
 const ro=new ResizeObserver(()=>{touched?apply():fit()});ro.observe(svg);
 
 function fromHash(){const m=/^#station-(\d{1,2})$/.exec(location.hash);const n=m&&+m[1];if(!n||n<1||n>NS)return false;
- here=n;const nx=n%NS+1;goal=nx;wp=false;select(n,false);touched=false;fit(); // QR: aktuelle Station zeigen + Weg zur nächsten, nicht abhaken
- {const a=S[n-1].p,b=S[nx-1].p,W=svg.clientWidth,H=svg.clientHeight,span=Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]),120);
-  const avail=mob()?Math.min(W,mapH())-100:Math.min(W-LW()-CW-20,H-200);v.k=Math.min(fitK*(mob()?2.6:1.8),Math.max(fitK,avail/span));
-  const cx=mob()?W/2:LW()+(W-LW()-CW)/2,cy=mob()?70+mapH()/2:H/2;v.x=cx-(a[0]+b[0])/2*v.k;v.y=cy-(a[1]+b[1])/2*v.k;touched=true;apply()}
+ here=n;const nx=n%NS+1;wp=false;select(n,false);touched=false;fit(); // QR: nur aktuelle Station zeigen, keine Route, nicht abhaken
+ {const a=S[n-1].p,W=svg.clientWidth,H=svg.clientHeight;v.k=fitK*(mob()?2.2:1.6);
+  const cx=mob()?W/2:LW()+(W-LW()-CW)/2,cy=mob()?70+mapH()/2:H/2;v.x=cx-a[0]*v.k;v.y=cy-a[1]*v.k;touched=true;apply()}
  const s=S[n-1],t=S[nx-1];$('tt').textContent=n===1?'Willkommen bei der HTL Wolfsberg!':`Du bist bei Station ${n} · ${s.name}`;
- $('ts').textContent=n===NS?'Letzte Station – danach zurück zum Empfang, dort wartet dein Goodie.':`Folge der pinken Linie zu Station ${nx}: ${t.name}${t.room.startsWith('E')?' ('+t.room+')':''}.`;
+ $('ts').textContent=n===NS?'Letzte Station – danach zurück zum Empfang, dort wartet dein Goodie.':`Nächste Station: ${nx} · ${t.name}${t.room.startsWith('E')?' ('+t.room+')':''}.`;
  toast.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove('show'),7000);return true}
 const toast=$('toast');toast.onclick=()=>toast.classList.remove('show');
 addEventListener('hashchange',fromHash);

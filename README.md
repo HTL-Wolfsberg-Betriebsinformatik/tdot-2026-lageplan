@@ -3,7 +3,7 @@
 Interaktiver Lageplan des Erdgeschoßes der HTL Wolfsberg für den Tag der offenen Tür (Fr 11.12.2026).
 Besucher klicken auf die Stations-Marker, setzen Wegpunkte und haken besuchte Stationen ab.
 An jeder Station hängt ein A4-Blatt mit QR-Code („Digitaler Wegweiser“). Beim Scannen öffnet sich die Karte
-an dieser Station, mit den Infos zur Station und der Route zur nächsten. Abgehakt wird per Button „Als besucht markieren“.
+an dieser Station, mit den Infos zur Station. Eine Route erscheint erst per „Wegpunkt setzen“. Abgehakt wird per Button „Als besucht markieren“.
 
 **Live:** https://htl-wolfsberg-betriebsinformatik.github.io/tdot-2026-lageplan/
 **Direkt an einer Station:** `…/tdot-2026-lageplan/#station-5`
