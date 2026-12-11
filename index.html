@@ -134,7 +134,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="cb">
     <p id="cdsc"></p>
     <div class="tags" id="ctg"></div>
-    <div class="q"><div class="cd" id="cqn"></div><div id="cq"></div></div>
+    <div class="q" id="cqb"><div class="cd" id="cqn"></div><div id="cq"></div></div>
     <div class="acts">
       <button class="btn pri" id="wpB">Wegpunkt setzen</button>
       <button class="btn" id="visB">Als besucht markieren</button>
@@ -257,7 +257,7 @@ function select(n,doFocus=true){sel=n?S[n-1]:null;M.forEach(m=>m.g.classList.tog
  $('ck').innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="${c.d}" fill="currentColor" fill-rule="evenodd"/></svg>Station ${sel.n} / ${NS} · Bereich ${c.n}: ${c.name}`;
  $('ct').textContent=sel.name;$('cr').textContent=sel.room.startsWith('E')?'Raum '+sel.room:sel.room;$('cdsc').textContent=sel.d;
  $('ctg').innerHTML=sel.dep.length?sel.dep.map(d=>d==='ALLE'?`<span class="tag" style="background:#fff">Alle Fachrichtungen</span>`:`<span class="tag" style="background:${DEP[d].c}" title="${DEP[d].n}">${d}</span>`).join(''):`<span class="tag" style="background:#8fa6bd">Schulprojekt</span>`;
- if(sel.q){$('cqn').textContent=`Rätsel-Station · Bereich ${c.n}`;$('cq').textContent=sel.q}else{const r=S.find(x=>x.cat===sel.cat&&x.q);$('cqn').textContent=`Kein Rätsel an dieser Station`;$('cq').textContent=r?`Die Rätselfrage für Bereich ${c.n} findest du bei Station ${r.n}: ${r.name}.`:''}
+ $('cqb').style.display=sel.q?'':'none';if(sel.q){$('cqn').textContent=`Rätsel-Station · Bereich ${c.n}`;$('cq').textContent=sel.q}
  $('wpB').disabled=sel.n===here;$('wpB').style.opacity=sel.n===here?.4:1;$('chere').style.display=sel.n===here?'inline-block':'none';
  route();updVis();if(doFocus)focus(sel)}
 function route(){const on=wp&&sel&&sel.n!==here,t=on?sel.n:goal;const d=t&&t!==here?pd(path('s'+here,'s'+t)):'';$('route').setAttribute('d',d);$('routeG').setAttribute('d',d);
